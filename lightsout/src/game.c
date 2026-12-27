@@ -7,8 +7,7 @@ void initGame(GameVar* gameVar) {
     gameVar->height = 600;
     #ifndef __EMSCRIPTEN__
     SetTargetFPS(60);
-    SetConfigFlags(FLAG_WINDOW_HIGHDPI);
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow(800, 600, "Lights Out Puzzle");
     SetExitKey(KEY_NULL);
     int currentMonitor = GetCurrentMonitor();
@@ -65,7 +64,7 @@ void update(GameVar* gameVar) {
         #ifdef __EMSCRIPTEN__
         Vector2 pos = GetScreenToWorld2D(GetMousePosition(), gameVar->camera);
         #else
-        Vector2 pos = GetScreenToWorld2D(Vector2Scale(GetMousePosition(), GetWindowScaleDPI().x), gameVar->camera);
+        Vector2 pos = GetScreenToWorld2D(GetMousePosition(), gameVar->camera);
         #endif
         printf("(%.0f, %.0f)\n", pos.x, pos.y);
         boardFlip(&gameVar->board, (int)(pos.y / 80), (int)(pos.x / 80));
