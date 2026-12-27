@@ -7,7 +7,11 @@ void gameInit(GameVar* gameVar) {
 	gameVar->fullscreen = FALSE; gameVar->running = TRUE;
 	Camera2D tempCamera = {0};
 
+    #ifndef __APPLE__
 	SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
+    #else
+    SetConfigFlags(FLAG_VSYNC_HINT);
+    #endif
 	InitWindow(gameVar->width, gameVar->height, "HIDPI Test");
 	int monitor = GetCurrentMonitor();
 	printf("%d\n", GetMonitorWidth(monitor));
@@ -50,11 +54,11 @@ void gameSetCamera(GameVar* gameVar) {
 		if (rWidth * gameVar->aspRatio > rHeight) {
 			gameVar->camera.zoom = (float)rHeight / gameVar->height;
 			int width = (float)rHeight / gameVar->aspRatio;
-			gameVar->camera.offset.x = (rWidth - width) / 2;
+			gameVar->camera.offset.x = (rWidth - width) / 2; gameVar->camera.offset.y = 0;
 		} else {
 			gameVar->camera.zoom = (float)GetRenderWidth() / gameVar->width;
 			int height = (float)GetRenderWidth() * gameVar->aspRatio;
-			gameVar->camera.offset.y = (GetRenderHeight() - height) / 2;
+			gameVar->camera.offset.y = (GetRenderHeight() - height) / 2; gameVar->camera.offset.x = 0;
 		}
 	} else {
         gameVar->camera.zoom = (float)GetRenderWidth() / gameVar->width;
